@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L1 Support Bot</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <h3>Chat History</h3>
+          <div class="header-controls">
+            <button id="configBtn" class="config-btn" title="LLM Configuration">
+              <i class="fas fa-cog"></i>
+            </button>
+            <button
+              id="newChatBtn"
+              class="new-chat-btn"
+              title="New Chat (Right-click to clear all)"
+            >
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- LLM Configuration Panel -->
+        <div class="llm-config-panel" id="llmConfigPanel">
+          <div class="config-header">
+            <h4>LLM Configuration</h4>
+            <button class="close-config" id="closeConfig">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="config-content">
+            <div class="config-field">
+              <label>Model:</label>
+              <select id="modelSelect">
+                <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                <option value="gpt-4o">GPT-4o</option>
+              </select>
+            </div>
+            <div class="config-field">
+              <label>API Key:</label>
+              <input type="password" id="apiKeyInput" placeholder="Enter API key">
+            </div>
+            <button id="saveConfig" class="save-config-btn">Save Configuration</button>
+          </div>
+        </div>
+
+        <div class="session-list" id="sessionList">
+          <!-- Sessions will be populated here -->
+        </div>
+      </div>
+
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="header-content">
+            <button id="sidebarToggle" class="sidebar-toggle">
+              <i class="fas fa-bars"></i>
+            </button>
+            <i class="fas fa-robot"></i>
+            <h2>L1 Support Bot</h2>
+            <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+              <i class="fas fa-sun"></i>
+            </button>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="message bot-message">
+            <div class="message-avatar">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-bubble">
+              <div class="message-content">
+                Hello, welcome to L1 support bot! How can I help you today?
+              </div>
+              <div class="message-time" id="initialTime"></div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-container">
+          <div class="tool-dropdown">
+            <button id="toolSelector" class="tool-selector-btn">
+              <i class="fas fa-cogs"></i>
+              <span>TIBCO</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="tool-dropdown-menu" id="toolDropdown">
+              <div
+                class="tool-dropdown-item active"
+                data-tool="tibco"
+                style="position: relative"
+              >
+                <i class="fas fa-cogs"></i>
+                <span>TIBCO</span>
+                <i class="fas fa-chevron-right project-arrow"></i>
+
+                <!-- TIBCO Project Selection Popup -->
+                <div class="project-popup" id="projectPopup">
+                  <div class="project-popup-header">
+                    <span id="selectedProjectName">JSW</span>
+                    <button class="close-popup" id="closePopup">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                  <div class="project-list">
+                    <div class="project-item" data-project="jsw">
+                      <i class="fas fa-industry"></i>
+                      <span>JSW</span>
+                    </div>
+                    <div class="project-item" data-project="ni">
+                      <i class="fas fa-building"></i>
+                      <span>NI</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tool-dropdown-item" data-tool="workato">
+                <i class="fas fa-link"></i>
+                <span>Workato</span>
+              </div>
+              <div class="tool-dropdown-item" data-tool="spotfire">
+                <i class="fas fa-chart-bar"></i>
+                <span>Tibco Spotfire</span>
+              </div>
+            </div>
+          </div>
+          <div class="input-container">
+            <button id="uploadButton" class="upload-btn" title="Upload image">
+              <i class="fas fa-plus"></i>
+            </button>
+            <button
+              id="webSearchButton"
+              class="web-search-btn"
+              title="Search the web"
+            >
+              <i class="fas fa-search"></i>
+            </button>
+            <input
+              type="text"
+              id="messageInput"
+              placeholder="Type your message here... "
+              autocomplete="off"
+            />
+            <input
+              type="file"
+              id="fileInput"
+              accept="image/*"
+              style="display: none"
+            />
+          </div>
+          <button id="sendButton">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="/static/js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+[
+ {
+  "Issue_ID": "SF001",
+  "Issue_Type": "Visualization",
+  "Description": "Unable to create bar chart with multiple categories",
+  "Solution": "Use categorical axis and group by category field",
+  "Status": "Resolved"
+ },
+ {
+  "Issue_ID": "SF002",
+  "Issue_Type": "Data Connection",
+  "Description": "Connection to SQL Server database failing",
+  "Solution": "Check connection string and database permissions",
+  "Status": "Resolved"
+ },
+ {
+  "Issue_ID": "SF003",
+  "Issue_Type": "Performance",
+  "Description": "Dashboard loading very slowly with large dataset",
+  "Solution": "Optimize data queries and use data limiting",
+  "Status": "Resolved"
+ },
+ {
+  "Issue_ID": "SF004",
+  "Issue_Type": "Chart Error",
+  "Description": "Scatter plot not displaying correct data points",
+  "Solution": "Verify data types and null value handling",
+  "Status": "Resolved"
+ },
+ {
+  "Issue_ID": "SF005",
+  "Issue_Type": "Filter Issue",
+  "Description": "Date filter not working properly in dashboard",
+  "Solution": "Configure date format and range settings",
+  "Status": "Resolved"
+ }
+]
